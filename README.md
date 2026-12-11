@@ -9,6 +9,18 @@
 composer install
 ```
 
+## Run tests
+```bash
+composer test # PHPUnit tests
+```
+
+## Code quality
+```bash
+composer analyse # PHPStan static analysis
+composer cs      # check code style
+composer cs:fix  # fix code style
+```
+
 ## Example files
 They are in folder `example-files`. Have `json` format like this:
 ```json

@@ -28,9 +28,14 @@
         "sort-packages": true
     },
     "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^10.5"
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "cs": "php-cs-fixer check --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "analyse": "phpstan analyse"
     }
 }

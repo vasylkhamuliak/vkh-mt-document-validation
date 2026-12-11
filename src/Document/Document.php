@@ -7,10 +7,7 @@ namespace App\Document;
 final class Document
 {
     /**
-     * @param string $id
-     * @param string $tenantId
-     * @param string $content
-     * @param array $metadata
+     * @param array<string, mixed> $metadata
      */
     public function __construct(
         public readonly string $id,
