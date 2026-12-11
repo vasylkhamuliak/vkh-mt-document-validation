@@ -1,0 +1,9 @@
+{
+    "id": "1",
+    "tenantId": "tenant-1",
+    "content": "Some content in doc file",
+    "metadata": {
+        "author": "Vasyl",
+        "title": "Vasyl's document"
+    }
+}
