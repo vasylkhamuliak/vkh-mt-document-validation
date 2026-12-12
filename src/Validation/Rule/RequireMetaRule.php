@@ -21,7 +21,7 @@ final class RequireMetaRule implements ValidationRuleInterface
         $errors = [];
         foreach ($this->requiredFields as $field) {
             if (!array_key_exists($field, $document->metadata)) {
-                $errors[] = "Missing required field {$field}.";
+                $errors[] = "Missing required field `{$field}`.";
             }
         }
         return $errors;

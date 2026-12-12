@@ -1,0 +1,8 @@
+{
+    "id": "3",
+    "tenantId": "tenant-3",
+    "content": "Document without own rules. Only title. Without filename, etc",
+    "metadata": {
+        "title": "Only title in meta"
+    }
+}

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Demo;
 
 use App\Document\Document;
+use App\Validation\DocumentValidation;
 use App\Validation\DocumentValidationResult;
-use App\Validation\Rule\ValidationRuleInterface;
 use JsonException;
 use RuntimeException;
 
@@ -14,7 +14,7 @@ final class DemoRunner
 {
     public function __construct(
         private readonly string $dir,
-        private readonly ValidationRuleInterface $rule,
+        private readonly DocumentValidation $validator
     ) {}
 
 
@@ -23,17 +23,18 @@ final class DemoRunner
         $exampleFiles = $this->findExampleFiles();
         foreach ($exampleFiles as $file) {
             $document = $this->createDocument($this->readJsonFile($file));
-            $result = new DocumentValidationResult($this->rule->validate($document));
+            $result = $this->validator->validate($document);
             $this->showResult($document, $result);
         }
     }
 
     private function showResult(Document $document, DocumentValidationResult $result): void
     {
+        $docIds = "{$document->id} (tenant id: {$document->tenantId})";
         if ($result->isValid()) {
-            echo "Document {$document->id} is valid.\n";
+            echo "Document {$docIds} is valid.\n";
         } else {
-            echo "Document {$document->id} is invalid!\n";
+            echo "Document {$docIds} is invalid!\n";
             echo "Validation errors:\n";
             foreach ($result->errors as $error) {
                 echo "- {$error}\n";

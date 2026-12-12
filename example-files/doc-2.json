@@ -1,0 +1,9 @@
+{
+    "id": "2",
+    "tenantId": "tenant-2",
+    "content": "Draft report content",
+    "metadata": {
+        "fileName": "report.docx",
+        "title": "Draft report"
+    }
+}
