@@ -36,6 +36,7 @@
         "test": "phpunit",
         "cs": "php-cs-fixer check --diff",
         "cs:fix": "php-cs-fixer fix",
-        "analyse": "phpstan analyse"
+        "analyse": "phpstan analyse",
+        "demo": "php scripts/run-demo-script.php"
     }
 }

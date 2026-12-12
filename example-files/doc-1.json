@@ -3,7 +3,10 @@
     "tenantId": "tenant-1",
     "content": "Some content in doc file",
     "metadata": {
+        "fileName": "test-file-1.pdf",
         "author": "Vasyl",
-        "title": "Vasyl's document"
+        "title": "Vasyl's document",
+        "mimeType": "application/pdf",
+        "createdAt": "2026-12-12"
     }
 }
