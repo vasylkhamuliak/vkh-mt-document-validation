@@ -9,12 +9,21 @@ use App\Document\Document;
 final class RequireMetaRule implements ValidationRuleInterface
 {
     /**
-     * @inheritDoc
+     * @param list<string> $requiredFields
+     */
+    public function __construct(private readonly array $requiredFields) {}
+
+    /**
+     * @return array|string[]
      */
     public function validate(Document $document): array
     {
         $errors = [];
-        var_dump($document);
+        foreach ($this->requiredFields as $field) {
+            if (!array_key_exists($field, $document->metadata)) {
+                $errors[] = "Missing required field {$field}.";
+            }
+        }
         return $errors;
     }
 }
