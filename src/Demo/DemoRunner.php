@@ -33,9 +33,10 @@ final class DemoRunner
         if ($result->isValid()) {
             echo "Document {$document->id} is valid.\n";
         } else {
-            echo "Document {$document->id} is invalid. Validation:\n";
+            echo "Document {$document->id} is invalid!\n";
+            echo "Validation errors:\n";
             foreach ($result->errors as $error) {
-                echo "{$error}\n";
+                echo "- {$error}\n";
             }
         }
     }
