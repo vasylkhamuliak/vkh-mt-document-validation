@@ -6,6 +6,7 @@ use App\Demo\DemoRunner;
 use App\Tenant\InMemoryTenantRuleProvider;
 use App\Validation\DocumentValidation;
 use App\Validation\Rule\DocumentMaxSizeRule;
+use App\Validation\Rule\MimeTypesRule;
 use App\Validation\Rule\RequireMetaRule;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -15,10 +16,11 @@ $requireFileInfo = new RequireMetaRule(['title', 'fileName', 'mimeType']);
 $requireFileName = new RequireMetaRule(['fileName']);
 $requireAuthorship = new RequireMetaRule(['author', 'createdAt']);
 $maxSize2Kb = new DocumentMaxSizeRule(maxSizeInBytes: 2 * 1024); // 2KB
+$onlyPdfMimeType = new MimeTypesRule(['application/pdf']);
 
 // Rules for each tenant
 $rulesByTenant = [
-    'tenant-1' => [$requireFileInfo, $maxSize2Kb],
+    'tenant-1' => [$requireFileInfo, $maxSize2Kb, $onlyPdfMimeType],
     'tenant-2' => [$requireAuthorship],
 ];
 $defaultRules = [$requireFileName, $maxSize2Kb];
