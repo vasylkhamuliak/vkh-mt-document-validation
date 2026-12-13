@@ -9,6 +9,12 @@
 composer install
 ```
 
+## Demo
+Validates every file in example-files/ with the rules of its tenant
+```bash
+composer demo
+```
+
 ## Run tests
 ```bash
 composer test # PHPUnit tests
