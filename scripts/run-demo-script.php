@@ -17,14 +17,13 @@ $requireAuthorship = new RequireMetaRule(['author', 'createdAt']);
 $maxSize2Kb = new DocumentMaxSizeRule(2 * 1024); // 2KB
 
 // Rules for each tenant
-$ruleProvider = new InMemoryTenantRuleProvider(
-    rulesByTenant: [
-        'tenant-1' => [$requireFileInfo, $maxSize2Kb],
-        'tenant-2' => [$requireAuthorship],
-    ],
-    defaultRules: [$requireFileName, $maxSize2Kb],
-);
+$rulesByTenant = [
+    'tenant-1' => [$requireFileInfo, $maxSize2Kb],
+    'tenant-2' => [$requireAuthorship],
+];
+$defaultRules = [$requireFileName, $maxSize2Kb];
 
+$ruleProvider = new InMemoryTenantRuleProvider( $rulesByTenant, $defaultRules );
 $validator = new DocumentValidation($ruleProvider);
 
 $exampleDir = dirname(__DIR__) . '/example-files';
