@@ -40,3 +40,10 @@ They are in folder `example-files`. Have `json` format like this:
     }
 }
 ```
+
+## Brief design reasoning
+This is a validation component for a multi-tenant document processing platform. Every rule has its own class and implements `ValidationRuleInterface`, so a new rule is just a new class.
+
+Each tenant has its own list of rules (`TenantRuleInterface`). The validator runs all rules of the document's tenant and returns all errors at once. Tenants without their own rules get the default rules.
+
+A bad document returns errors, not exceptions. We imitate all types of documents with JSON files in the `example-files` folder.
