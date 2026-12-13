@@ -11,8 +11,8 @@ require __DIR__ . '/../vendor/autoload.php';
 
 // Rules
 $requireFileInfo = new RequireMetaRule(['title', 'fileName', 'mimeType']);
-$requireAuthorship = new RequireMetaRule(['author', 'createdAt']);
 $requireFileName = new RequireMetaRule(['fileName']);
+$requireAuthorship = new RequireMetaRule(['author', 'createdAt']);
 
 // Rules for each tenant
 $ruleProvider = new InMemoryTenantRuleProvider(

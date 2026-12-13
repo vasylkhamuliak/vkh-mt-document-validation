@@ -19,4 +19,25 @@ final class DocumentValidationResultTest extends TestCase
         self::assertTrue($result->isValid());
         self::assertSame($noErrors, $result->errors);
     }
+
+    public function testIsValidByDefault(): void
+    {
+        $noErrors = [];
+        $result = new DocumentValidationResult();
+
+        self::assertTrue($result->isValid());
+        self::assertSame($noErrors, $result->errors);
+    }
+
+    public function testIsValidWhenErrorsExists(): void
+    {
+        $errors = [
+            '1st error',
+            '2nd error',
+        ];
+        $result = new DocumentValidationResult($errors);
+
+        self::assertFalse($result->isValid());
+        self::assertSame($errors, $result->errors);
+    }
 }
