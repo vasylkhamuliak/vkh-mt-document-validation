@@ -14,7 +14,7 @@ require __DIR__ . '/../vendor/autoload.php';
 $requireFileInfo = new RequireMetaRule(['title', 'fileName', 'mimeType']);
 $requireFileName = new RequireMetaRule(['fileName']);
 $requireAuthorship = new RequireMetaRule(['author', 'createdAt']);
-$maxSize2Kb = new DocumentMaxSizeRule(2 * 1024); // 2KB
+$maxSize2Kb = new DocumentMaxSizeRule(maxSizeInBytes: 2 * 1024); // 2KB
 
 // Rules for each tenant
 $rulesByTenant = [
@@ -23,7 +23,7 @@ $rulesByTenant = [
 ];
 $defaultRules = [$requireFileName, $maxSize2Kb];
 
-$ruleProvider = new InMemoryTenantRuleProvider( $rulesByTenant, $defaultRules );
+$ruleProvider = new InMemoryTenantRuleProvider($rulesByTenant, $defaultRules);
 $validator = new DocumentValidation($ruleProvider);
 
 $exampleDir = dirname(__DIR__) . '/example-files';
