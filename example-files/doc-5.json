@@ -1,0 +1,10 @@
+{
+    "id": "5",
+    "tenantId": "tenant-2",
+    "content": "Document content for tenant-2 validation. Some txt file.",
+    "metadata": {
+        "fileName": "NDA.txt",
+        "author": "HR",
+        "createdAt": "2026-12-13"
+    }
+}

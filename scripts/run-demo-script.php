@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Demo\DemoRunner;
 use App\Tenant\InMemoryTenantRuleProvider;
 use App\Validation\DocumentValidation;
+use App\Validation\Rule\DocumentMaxSizeRule;
 use App\Validation\Rule\RequireMetaRule;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -13,14 +14,15 @@ require __DIR__ . '/../vendor/autoload.php';
 $requireFileInfo = new RequireMetaRule(['title', 'fileName', 'mimeType']);
 $requireFileName = new RequireMetaRule(['fileName']);
 $requireAuthorship = new RequireMetaRule(['author', 'createdAt']);
+$maxSize2Kb = new DocumentMaxSizeRule(2 * 1024); // 2KB
 
 // Rules for each tenant
 $ruleProvider = new InMemoryTenantRuleProvider(
     rulesByTenant: [
-        'tenant-1' => [$requireFileInfo],
+        'tenant-1' => [$requireFileInfo, $maxSize2Kb],
         'tenant-2' => [$requireAuthorship],
     ],
-    defaultRules: [$requireFileName],
+    defaultRules: [$requireFileName, $maxSize2Kb],
 );
 
 $validator = new DocumentValidation($ruleProvider);

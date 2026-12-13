@@ -1,0 +1,10 @@
+{
+    "id": "4",
+    "tenantId": "tenant-1",
+    "content": "Document content for tenant-1 validation. Some contract scan.",
+    "metadata": {
+        "fileName": "contract.png",
+        "title": "Signed contract",
+        "mimeType": "image/png"
+    }
+}

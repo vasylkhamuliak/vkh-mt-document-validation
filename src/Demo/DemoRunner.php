@@ -32,9 +32,9 @@ final class DemoRunner
     {
         $docIds = "{$document->id} (tenant id: {$document->tenantId})";
         if ($result->isValid()) {
-            echo "Document {$docIds} is valid.\n";
+            echo "✓ Document {$docIds} is valid.\n";
         } else {
-            echo "Document {$docIds} is invalid!\n";
+            echo "✗ Document {$docIds} is invalid!\n";
             echo "Validation errors:\n";
             foreach ($result->errors as $error) {
                 echo "- {$error}\n";
