@@ -1,0 +1,10 @@
+{
+    "id": "6",
+    "tenantId": "tenant-2",
+    "content": "CONFIDENTIAL: salary review. Not a secretary note, but a real Secret.",
+    "metadata": {
+        "fileName": "salary-review.txt",
+        "author": "HR",
+        "createdAt": "2026-12-13"
+    }
+}
