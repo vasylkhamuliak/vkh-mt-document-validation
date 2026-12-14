@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Tenant;
 
 use App\Tenant\InMemoryTenantRuleProvider;
@@ -10,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 #[CoversClass(InMemoryTenantRuleProvider::class)]
 #[UsesClass(RequireMetaRule::class)]
-class InMemoryTenantRuleProviderTest extends TestCase
+final class InMemoryTenantRuleProviderTest extends TestCase
 {
     public function testReturnsRulesOfTenant(): void
     {
@@ -25,7 +27,8 @@ class InMemoryTenantRuleProviderTest extends TestCase
         self::assertSame([$tenantRule], $ruleProvider->rulesFor('tenant-1'));
     }
 
-    public function testDefaultRulesForUnknownTenant(): void {
+    public function testDefaultRulesForUnknownTenant(): void
+    {
         $tenantRule = [];
         $defaultRules = new RequireMetaRule(['fileName']);
         $ruleProvider = new InMemoryTenantRuleProvider(

@@ -25,13 +25,18 @@ final class MimeTypesRule implements ValidationRuleInterface
      */
     public function validate(Document $document): array
     {
-        $mimeType = $document->metadata['mimeType'] ?? null;
-        if (!$mimeType) {
+        if (!array_key_exists('mimeType', $document->metadata)) {
             return [];
         }
 
+        $mimeType = $document->metadata['mimeType'];
+
         if (!is_string($mimeType)) {
             return ['Field `mimeType` must be a string.'];
+        }
+
+        if (trim($mimeType) === '') {
+            return ['Field `mimeType` must not be empty.'];
         }
 
         foreach ($this->types as $allowedType) {
