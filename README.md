@@ -18,7 +18,7 @@ composer demo
 ## Run tests
 ```bash
 composer test # PHPUnit tests
-composer test -- --testdox #See progress
+composer test -- --testdox #See each test
 ```
 
 ## Code quality
